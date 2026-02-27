@@ -7,115 +7,45 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --accent: #e8ff47;
-    --dark: #0a0a0a;
-    --mid: #141414;
-    --border: #2a2a2a;
-  }
+  :root { --accent: #e8ff47; --dark: #0a0a0a; --mid: #141414; --border: #2a2a2a; }
   * { box-sizing: border-box; }
-  body {
-    background: var(--dark);
-    color: #e0e0e0;
-    font-family: 'Space Mono', monospace;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+  body { background: var(--dark); color: #e0e0e0; font-family: 'Space Mono', monospace; min-height: 100vh; overflow-x: hidden; }
   .syne { font-family: 'Syne', sans-serif; }
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
-    pointer-events: none;
-    z-index: 9999;
-  }
-  .panel { background: var(--mid); border: 1px solid var(--border); }
+  body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
   .label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #555; font-family: 'Space Mono', monospace; }
-  input[type="text"], input[type="number"], select {
-    background: #0d0d0d; border: 1px solid var(--border); color: #e0e0e0;
-    font-family: 'Space Mono', monospace; font-size: 13px; padding: 10px 12px;
-    width: 100%; outline: none; transition: border-color 0.2s;
-  }
+  input[type="text"], input[type="number"], select { background: #0d0d0d; border: 1px solid var(--border); color: #e0e0e0; font-family: 'Space Mono', monospace; font-size: 13px; padding: 10px 12px; width: 100%; outline: none; transition: border-color 0.2s; }
   input:focus, select:focus { border-color: var(--accent); }
   select option { background: #0d0d0d; }
-  input[type="range"] {
-    -webkit-appearance: none; width: 100%; height: 2px;
-    background: var(--border); outline: none; cursor: pointer;
-  }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 14px; height: 14px;
-    background: var(--accent); border-radius: 50%; cursor: pointer;
-  }
-  input[type="color"] {
-    -webkit-appearance: none; width: 40px; height: 32px;
-    border: 1px solid var(--border); background: none; cursor: pointer; padding: 2px;
-  }
+  input[type="range"] { -webkit-appearance: none; width: 100%; height: 2px; background: var(--border); outline: none; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: var(--accent); border-radius: 50%; cursor: pointer; }
+  input[type="color"] { -webkit-appearance: none; width: 40px; height: 32px; border: 1px solid var(--border); background: none; cursor: pointer; padding: 2px; }
   input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
   input[type="color"]::-webkit-color-swatch { border: none; border-radius: 2px; }
-  .btn-primary {
-    background: var(--accent); color: #000; font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 13px; letter-spacing: 0.1em; padding: 12px 24px;
-    border: none; cursor: pointer; text-transform: uppercase;
-    transition: opacity 0.2s, transform 0.1s; width: 100%;
-  }
+  .btn-primary { background: var(--accent); color: #000; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; padding: 12px 24px; border: none; cursor: pointer; text-transform: uppercase; transition: opacity 0.2s, transform 0.1s; width: 100%; }
   .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
   .btn-primary:active { transform: translateY(0); }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-  .btn-secondary {
-    background: transparent; color: var(--accent); font-family: 'Syne', sans-serif;
-    font-weight: 700; font-size: 12px; letter-spacing: 0.1em; padding: 10px 20px;
-    border: 1px solid var(--accent); cursor: pointer; text-transform: uppercase;
-    transition: all 0.2s; width: 100%;
-  }
+  .btn-secondary { background: transparent; color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; padding: 10px 20px; border: 1px solid var(--accent); cursor: pointer; text-transform: uppercase; transition: all 0.2s; width: 100%; }
   .btn-secondary:hover { background: var(--accent); color: #000; }
   .btn-secondary:disabled { opacity: 0.3; cursor: not-allowed; }
-  #canvas-container {
-    position: relative; display: flex; align-items: center; justify-content: center;
-    background: #050505; border: 1px solid var(--border); min-height: 400px; overflow: hidden;
-  }
+  #canvas-container { position: relative; display: flex; align-items: center; justify-content: center; background: #050505; border: 1px solid var(--border); min-height: 400px; overflow: hidden; }
   #main-canvas { max-width: 100%; max-height: 70vh; display: block; cursor: crosshair; }
-  .tag {
-    display: inline-block; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-    border: 1px solid var(--accent); color: var(--accent); padding: 2px 6px; font-family: 'Space Mono', monospace;
-  }
+  .tag { display: inline-block; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 2px 6px; font-family: 'Space Mono', monospace; }
   .progress-bar { height: 2px; background: var(--border); width: 100%; overflow: hidden; }
   .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
   #status-text { font-size: 11px; color: #555; letter-spacing: 0.05em; }
-  .preset-btn {
-    font-size: 10px; padding: 5px 10px; border: 1px solid var(--border);
-    background: transparent; color: #888; cursor: pointer; font-family: 'Space Mono', monospace; transition: all 0.2s;
-  }
+  .preset-btn { font-size: 10px; padding: 5px 10px; border: 1px solid var(--border); background: transparent; color: #888; cursor: pointer; font-family: 'Space Mono', monospace; transition: all 0.2s; }
   .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .section-title {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
-    letter-spacing: 0.2em; text-transform: uppercase; color: #444;
-    padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
-  }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #444; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--dark); }
   ::-webkit-scrollbar-thumb { background: var(--border); }
-  #loading-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.85);
-    display: none; align-items: center; justify-content: center;
-    flex-direction: column; gap: 16px;
-  }
+  #loading-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
   #loading-overlay.active { display: flex; }
-  .spinner {
-    width: 40px; height: 40px; border: 2px solid var(--border);
-    border-top-color: var(--accent); border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
+  .spinner { width: 40px; height: 40px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* Error message style */
-  .error-box {
-    background: #1a0a0a; border: 1px solid #5a1a1a; color: #ff6b6b;
-    padding: 10px 14px; font-size: 11px; line-height: 1.6; margin-top: 8px;
-  }
-  .mirror-info {
-    font-size: 10px; color: #555; margin-top: 4px;
-  }
+  .error-box { background: #1a0a0a; border: 1px solid #5a1a1a; color: #ff6b6b; padding: 10px 14px; font-size: 11px; line-height: 1.6; margin-top: 8px; }
+  .mirror-info { font-size: 10px; color: #555; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -142,21 +72,14 @@
 
 <div class="flex flex-col lg:flex-row h-[calc(100vh-65px)]">
 
-  <!-- LEFT PANEL -->
   <aside class="lg:w-80 xl:w-96 border-r border-[#1a1a1a] overflow-y-auto flex-shrink-0">
     <div class="p-5 space-y-5">
 
       <div>
         <div class="section-title">// Koordinat</div>
         <div class="space-y-3">
-          <div>
-            <div class="label mb-1">Latitude</div>
-            <input type="text" id="lat" value="-2.2160" placeholder="-2.2160">
-          </div>
-          <div>
-            <div class="label mb-1">Longitude</div>
-            <input type="text" id="lng" value="113.9135" placeholder="113.9135">
-          </div>
+          <div><div class="label mb-1">Latitude</div><input type="text" id="lat" value="-2.2160" placeholder="-2.2160"></div>
+          <div><div class="label mb-1">Longitude</div><input type="text" id="lng" value="113.9135" placeholder="113.9135"></div>
           <div class="label text-[#333] text-[9px]">Kota: Palangka Raya, Kalimantan Tengah</div>
         </div>
       </div>
@@ -170,9 +93,7 @@
           </div>
           <input type="range" id="radius" min="500" max="30000" step="500" value="5000"
             oninput="document.getElementById('radius-val').textContent=this.value+' m'">
-          <div class="flex justify-between text-[10px] text-[#333] mt-1">
-            <span>0.5 km</span><span>30 km</span>
-          </div>
+          <div class="flex justify-between text-[10px] text-[#333] mt-1"><span>0.5 km</span><span>30 km</span></div>
         </div>
       </div>
 
@@ -193,14 +114,8 @@
             </select>
           </div>
           <div class="flex gap-2">
-            <div class="flex-1">
-              <div class="label mb-1">Lebar (px)</div>
-              <input type="number" id="out-width" value="1920" min="400" max="8000">
-            </div>
-            <div class="flex-1">
-              <div class="label mb-1">Tinggi (px)</div>
-              <input type="number" id="out-height" value="1080" min="400" max="8000">
-            </div>
+            <div class="flex-1"><div class="label mb-1">Lebar (px)</div><input type="number" id="out-width" value="1920" min="400" max="8000"></div>
+            <div class="flex-1"><div class="label mb-1">Tinggi (px)</div><input type="number" id="out-height" value="1080" min="400" max="8000"></div>
           </div>
         </div>
       </div>
@@ -208,6 +123,7 @@
       <div>
         <div class="section-title">// Tampilan</div>
         <div class="space-y-3">
+
           <div>
             <div class="label mb-2">Theme Preset</div>
             <div class="grid grid-cols-2 gap-1">
@@ -219,12 +135,14 @@
               <button class="preset-btn" onclick="applyTheme('gold')">🟡 Gold</button>
             </div>
           </div>
+
           <div>
             <div class="flex items-center justify-between mb-1">
               <div class="label">Warna Background</div>
               <input type="color" id="bg-color" value="#0a0a0a">
             </div>
           </div>
+
           <div>
             <div class="flex items-center justify-between mb-1">
               <div class="label">Background Gradient</div>
@@ -246,6 +164,33 @@
               </div>
             </div>
           </div>
+
+          <!-- BANGUNAN -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <div class="label">Tampilkan Bangunan</div>
+              <input type="checkbox" id="show-buildings" class="accent-[#e8ff47]">
+            </div>
+            <div id="building-controls" class="hidden space-y-2 mt-2 pl-2 border-l border-[#2a2a2a]">
+              <div class="flex items-center justify-between">
+                <div class="label">Warna Fill</div>
+                <input type="color" id="building-fill" value="#1e1e1e">
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="label">Warna Outline</div>
+                <input type="color" id="building-stroke" value="#3a3a3a">
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <div class="label">Opacity</div>
+                  <span class="text-[var(--accent)] text-xs" id="building-opacity-val">0.85</span>
+                </div>
+                <input type="range" id="building-opacity" min="0" max="1" step="0.05" value="0.85"
+                  oninput="document.getElementById('building-opacity-val').textContent=this.value">
+              </div>
+            </div>
+          </div>
+
           <div>
             <div class="flex items-center justify-between mb-1">
               <div class="label">Warna Jalan Utama</div>
@@ -316,10 +261,7 @@
               <input type="checkbox" id="show-label" class="accent-[#e8ff47]" checked>
             </div>
           </div>
-          <div>
-            <div class="label mb-1">Teks Label</div>
-            <input type="text" id="label-text" value="PALANGKA RAYA" placeholder="Nama Kota">
-          </div>
+          <div><div class="label mb-1">Teks Label</div><input type="text" id="label-text" value="PALANGKA RAYA" placeholder="Nama Kota"></div>
           <div>
             <div class="flex items-center justify-between mb-1">
               <div class="label">Warna Label</div>
@@ -340,16 +282,9 @@
       </div>
 
       <div class="space-y-2 pb-4">
-        <button class="btn-primary" id="fetch-btn" onclick="fetchAndRender()">
-          ▶ Ambil &amp; Render Peta
-        </button>
-        <button class="btn-secondary" id="rerender-btn" onclick="rerender()" disabled>
-          ↺ Re-render dengan Style Baru
-        </button>
-        <button class="btn-secondary" onclick="downloadWallpaper()">
-          ↓ Download Wallpaper
-        </button>
-        <!-- Error info box -->
+        <button class="btn-primary" id="fetch-btn" onclick="fetchAndRender()">▶ Ambil &amp; Render Peta</button>
+        <button class="btn-secondary" id="rerender-btn" onclick="rerender()" disabled>↺ Re-render dengan Style Baru</button>
+        <button class="btn-secondary" onclick="downloadWallpaper()">↓ Download Wallpaper</button>
         <div id="error-box" style="display:none" class="error-box">
           <div id="error-msg"></div>
           <div class="mirror-info" id="mirror-info"></div>
@@ -359,7 +294,6 @@
     </div>
   </aside>
 
-  <!-- RIGHT - Canvas -->
   <main class="flex-1 flex flex-col p-4 gap-3 overflow-hidden">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -371,9 +305,7 @@
         <div class="w-2 h-2 rounded-full bg-[#333]" id="status-dot"></div>
       </div>
     </div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     <div id="canvas-container" class="flex-1">
       <canvas id="main-canvas"></canvas>
       <div id="loading-overlay">
@@ -397,6 +329,7 @@
     <div class="flex gap-4 text-[10px] text-[#333] font-mono">
       <span id="stat-ways">Ways: —</span>
       <span id="stat-nodes">Nodes: —</span>
+      <span id="stat-buildings">Buildings: —</span>
       <span id="stat-time">Fetch time: —</span>
     </div>
   </main>
@@ -406,11 +339,8 @@
 <script>
 let osmData = null;
 let lastLat = -2.2160, lastLng = 113.9135;
-// Simpan bounding box asli saat fetch — dipakai ulang saat re-render dengan ukuran berbeda
-let fetchedBounds = null; // { south, north, west, east, cosLat }
+let fetchedBounds = null;
 
-// Multiple Overpass API mirrors untuk fallback
-// Diurutkan dari yang paling stabil
 const OVERPASS_MIRRORS = [
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
@@ -421,12 +351,10 @@ const OVERPASS_MIRRORS = [
 document.getElementById('use-gradient').addEventListener('change', function() {
   document.getElementById('gradient-controls').classList.toggle('hidden', !this.checked);
 });
-
-function setCity(lat, lng, name) {
-  document.getElementById('lat').value = lat;
-  document.getElementById('lng').value = lng;
-  document.getElementById('label-text').value = name.toUpperCase();
-}
+document.getElementById('show-buildings').addEventListener('change', function() {
+  document.getElementById('building-controls').classList.toggle('hidden', !this.checked);
+  if (osmData) rerender();
+});
 
 function applyPreset() {
   const val = document.getElementById('size-preset').value;
@@ -438,12 +366,12 @@ function applyPreset() {
 
 function applyTheme(theme) {
   const themes = {
-    noir:      { bg: '#0a0a0a', major: '#ffffff', minor: '#666666', small: '#333333', glow: 0 },
-    blueprint: { bg: '#0a1628', major: '#4a9eff', minor: '#1e4a7a', small: '#0d2844', glow: 5 },
-    neon:      { bg: '#000000', major: '#00ff87', minor: '#006633', small: '#002211', glow: 12 },
-    sepia:     { bg: '#1a1008', major: '#d4a862', minor: '#6b4c1e', small: '#3a2a10', glow: 0 },
-    arctic:    { bg: '#f0f4ff', major: '#1a1a2e', minor: '#5a6a8a', small: '#aab5cc', glow: 0 },
-    gold:      { bg: '#0d0900', major: '#ffd700', minor: '#8b6914', small: '#3a2c00', glow: 8 },
+    noir:      { bg: '#0a0a0a', major: '#ffffff', minor: '#666666', small: '#333333', glow: 0, bFill: '#1a1a1a', bStroke: '#333333' },
+    blueprint: { bg: '#0a1628', major: '#4a9eff', minor: '#1e4a7a', small: '#0d2844', glow: 5, bFill: '#0d2040', bStroke: '#1e4a7a' },
+    neon:      { bg: '#000000', major: '#00ff87', minor: '#006633', small: '#002211', glow: 12, bFill: '#001a0a', bStroke: '#003322' },
+    sepia:     { bg: '#1a1008', major: '#d4a862', minor: '#6b4c1e', small: '#3a2a10', glow: 0, bFill: '#2a1c08', bStroke: '#4a3010' },
+    arctic:    { bg: '#f0f4ff', major: '#1a1a2e', minor: '#5a6a8a', small: '#aab5cc', glow: 0, bFill: '#dde4f5', bStroke: '#aab5cc' },
+    gold:      { bg: '#0d0900', major: '#ffd700', minor: '#8b6914', small: '#3a2c00', glow: 8, bFill: '#1a1200', bStroke: '#3a2c00' },
   };
   const t = themes[theme];
   if (!t) return;
@@ -453,6 +381,8 @@ function applyTheme(theme) {
   document.getElementById('road-small-color').value = t.small;
   document.getElementById('glow-amount').value = t.glow;
   document.getElementById('glow-val').textContent = t.glow;
+  document.getElementById('building-fill').value = t.bFill;
+  document.getElementById('building-stroke').value = t.bStroke;
   if (osmData) rerender();
 }
 
@@ -471,94 +401,51 @@ function setStatus(text, active) {
   dot.style.animation = active ? 'spin 1s linear infinite' : '';
 }
 
-function setProgress(pct) {
-  document.getElementById('progress-fill').style.width = pct + '%';
-}
+function setProgress(pct) { document.getElementById('progress-fill').style.width = pct + '%'; }
 
-function showError(msg, mirrorInfo) {
-  const box = document.getElementById('error-box');
+function showError(msg, info) {
   document.getElementById('error-msg').textContent = msg;
-  document.getElementById('mirror-info').textContent = mirrorInfo || '';
-  box.style.display = 'block';
+  document.getElementById('mirror-info').textContent = info || '';
+  document.getElementById('error-box').style.display = 'block';
 }
+function hideError() { document.getElementById('error-box').style.display = 'none'; }
 
-function hideError() {
-  document.getElementById('error-box').style.display = 'none';
-}
-
-// Fungsi fetch dengan coba semua mirror secara berurutan
 async function fetchWithMirrors(query) {
   let lastError = null;
-
   for (let i = 0; i < OVERPASS_MIRRORS.length; i++) {
     const mirror = OVERPASS_MIRRORS[i];
     const shortName = mirror.replace('https://', '').split('/')[0];
-
-    document.getElementById('loading-text').textContent = `MENCOBA SERVER ${i + 1}/${OVERPASS_MIRRORS.length}: ${shortName}...`;
+    document.getElementById('loading-text').textContent = `MENCOBA SERVER ${i+1}/${OVERPASS_MIRRORS.length}: ${shortName}...`;
     document.getElementById('mirror-badge').textContent = `Mirror: ${shortName}`;
     document.getElementById('mirror-badge').style.color = '#e8ff47';
     document.getElementById('mirror-badge').style.borderColor = '#e8ff47';
-
     try {
-      const url = `${mirror}?data=${encodeURIComponent(query)}`;
-      
-      // AbortController untuk timeout per request (30 detik)
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 30000);
-
-      const resp = await fetch(url, {
-        signal: controller.signal,
-        headers: {
-          'Accept': 'application/json',
-        }
-      });
-
-      clearTimeout(timeoutId);
-
+      const tid = setTimeout(() => controller.abort(), 45000);
+      const resp = await fetch(`${mirror}?data=${encodeURIComponent(query)}`, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+      clearTimeout(tid);
       if (!resp.ok) {
-        // Kalau 429 (rate limit) atau 504 (timeout server), coba mirror lain
-        if (resp.status === 429 || resp.status === 504 || resp.status === 502) {
-          lastError = new Error(`Server ${shortName} sedang sibuk (${resp.status})`);
-          continue;
-        }
+        if ([429,502,504].includes(resp.status)) { lastError = new Error(`Server ${shortName} sibuk (${resp.status})`); continue; }
         throw new Error(`HTTP ${resp.status} dari ${shortName}`);
       }
-
       const data = await resp.json();
-
-      // Validasi respons
-      if (!data.elements || !Array.isArray(data.elements)) {
-        throw new Error('Format respons tidak valid');
-      }
-
+      if (!data.elements || !Array.isArray(data.elements)) throw new Error('Format respons tidak valid');
       return { data, mirror: shortName };
-
     } catch (err) {
-      if (err.name === 'AbortError') {
-        lastError = new Error(`Server ${shortName} timeout (>30 detik)`);
-      } else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) {
-        lastError = new Error(`Tidak bisa terhubung ke ${shortName} (CORS/network)`);
-      } else {
-        lastError = err;
-      }
-      console.warn(`Mirror ${i+1} (${shortName}) gagal:`, lastError.message);
-      // Lanjut ke mirror berikutnya
+      if (err.name === 'AbortError') lastError = new Error(`Server ${shortName} timeout`);
+      else if (err.message.includes('Failed to fetch') || err.message.includes('NetworkError')) lastError = new Error(`Tidak bisa terhubung ke ${shortName} (CORS/network)`);
+      else lastError = err;
+      console.warn(`Mirror ${i+1} gagal:`, lastError.message);
     }
   }
-
-  // Semua mirror gagal
-  throw new Error(`Semua ${OVERPASS_MIRRORS.length} server gagal. Error terakhir: ${lastError?.message}`);
+  throw new Error(`Semua server gagal. Error: ${lastError?.message}`);
 }
 
 async function fetchAndRender() {
   const lat = parseFloat(document.getElementById('lat').value);
   const lng = parseFloat(document.getElementById('lng').value);
   const radius = parseInt(document.getElementById('radius').value);
-
-  if (isNaN(lat) || isNaN(lng)) {
-    alert('Masukkan koordinat yang valid!');
-    return;
-  }
+  if (isNaN(lat) || isNaN(lng)) { alert('Masukkan koordinat yang valid!'); return; }
 
   hideError();
   document.getElementById('fetch-btn').disabled = true;
@@ -567,36 +454,30 @@ async function fetchAndRender() {
   setStatus('Mengambil data OSM...', true);
   setProgress(10);
 
-  // Hitung bounding box berdasarkan radius + aspek ratio canvas
-  // agar data yang di-fetch sesuai dengan ukuran output
   const W_out = parseInt(document.getElementById('out-width').value) || 1920;
   const H_out = parseInt(document.getElementById('out-height').value) || 1080;
   const aspect = W_out / H_out;
   const cosLat = Math.cos(lat * Math.PI / 180);
 
-  // radius = jarak dari pusat ke tepi sisi terpendek gambar
-  // contoh: radius 5km → tinggi total 10km (landscape), lebar 17.8km
   let halfLat, halfLon;
   if (aspect >= 1) {
-    // landscape: sisi pendek = tinggi → halfLat = radius
     halfLat = radius / 111000;
     halfLon = (radius * aspect) / 111000 / cosLat;
   } else {
-    // portrait: sisi pendek = lebar → halfLon = radius
     halfLon = radius / 111000 / cosLat;
     halfLat = (radius / aspect) / 111000;
   }
 
-  const south = lat - halfLat;
-  const north = lat + halfLat;
-  const west  = lng - halfLon;
-  const east  = lng + halfLon;
+  const south = lat - halfLat, north = lat + halfLat;
+  const west = lng - halfLon, east = lng + halfLon;
 
-  // Query dengan bounding box, bukan around radius
+  const fetchBuildings = document.getElementById('show-buildings').checked;
+
   const query = `
-[out:json][timeout:60];
+[out:json][timeout:90];
 (
   way["highway"]["highway"!~"footway|cycleway|path|steps|pedestrian|track|service|bus_stop|construction|proposed|abandoned"](${south},${west},${north},${east});
+  ${fetchBuildings ? `way["building"](${south},${west},${north},${east});` : ''}
 );
 out body;
 >;
@@ -604,50 +485,41 @@ out skel qt;
   `.trim();
 
   const t0 = Date.now();
-
   try {
     setProgress(20);
     const { data, mirror } = await fetchWithMirrors(query);
     osmData = data;
-    lastLat = lat;
-    lastLng = lng;
+    lastLat = lat; lastLng = lng;
     fetchedBounds = { south, north, west, east, cosLat, halfLat, halfLon };
 
     const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-    const ways = data.elements.filter(e => e.type === 'way').length;
+    const ways = data.elements.filter(e => e.type === 'way' && e.tags?.highway).length;
+    const buildings = data.elements.filter(e => e.type === 'way' && e.tags?.building).length;
     const nodes = data.elements.filter(e => e.type === 'node').length;
 
     document.getElementById('stat-ways').textContent = `Ways: ${ways.toLocaleString()}`;
     document.getElementById('stat-nodes').textContent = `Nodes: ${nodes.toLocaleString()}`;
+    document.getElementById('stat-buildings').textContent = `Buildings: ${buildings.toLocaleString()}`;
     document.getElementById('stat-time').textContent = `Fetch: ${elapsed}s via ${mirror}`;
 
     setProgress(80);
     document.getElementById('loading-text').textContent = 'MERENDER PETA...';
-
     renderMap(data);
-
     setProgress(100);
     setStatus('Render selesai ✓', false);
     document.getElementById('rerender-btn').disabled = false;
 
   } catch (err) {
-    console.error('Fetch error:', err);
+    console.error(err);
     setStatus('Gagal mengambil data', false);
     document.getElementById('empty-state').style.display = 'flex';
-
     let tips = '';
-    if (err.message.includes('CORS') || err.message.includes('network')) {
-      tips = 'Tips: Coba gunakan ekstensi "CORS Unblock" di browser, atau buka file ini melalui web server lokal (bukan langsung dari file:// )';
-    } else if (err.message.includes('timeout') || err.message.includes('sibuk')) {
-      tips = 'Tips: Coba kurangi radius pencarian, atau tunggu beberapa menit dan coba lagi.';
-    }
-
+    if (err.message.includes('CORS') || err.message.includes('network')) tips = 'Tips: Buka via web server lokal, bukan file://';
+    else if (err.message.includes('timeout') || err.message.includes('sibuk')) tips = 'Tips: Kurangi radius atau coba lagi nanti.';
     showError('⚠ ' + err.message, tips);
-
     document.getElementById('mirror-badge').textContent = 'Mirror: ERROR';
     document.getElementById('mirror-badge').style.color = '#ff6b6b';
     document.getElementById('mirror-badge').style.borderColor = '#ff6b6b';
-
   } finally {
     document.getElementById('loading-overlay').classList.remove('active');
     document.getElementById('fetch-btn').disabled = false;
@@ -655,89 +527,56 @@ out skel qt;
   }
 }
 
-function rerender() {
-  if (!osmData) return;
-  renderMap(osmData);
-}
+function rerender() { if (!osmData) return; renderMap(osmData); }
 
 function renderMap(data) {
   const W = parseInt(document.getElementById('out-width').value) || 1920;
   const H = parseInt(document.getElementById('out-height').value) || 1080;
-
   const canvas = document.getElementById('main-canvas');
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
-
   document.getElementById('canvas-info').textContent = `${W} × ${H} px`;
 
-  // Build node map
   const nodeMap = {};
-  data.elements.forEach(e => {
-    if (e.type === 'node') nodeMap[e.id] = { lat: e.lat, lon: e.lon };
-  });
+  data.elements.forEach(e => { if (e.type === 'node') nodeMap[e.id] = { lat: e.lat, lon: e.lon }; });
 
-  const ways = data.elements.filter(e => e.type === 'way' && e.tags && e.tags.highway);
+  const ways = data.elements.filter(e => e.type === 'way' && e.tags?.highway);
+  const buildingWays = data.elements.filter(e => e.type === 'way' && e.tags?.building);
 
-  // Bounding box
-  let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-  ways.forEach(w => {
-    w.nodes.forEach(nid => {
-      const n = nodeMap[nid];
-      if (!n) return;
-      if (n.lat < minLat) minLat = n.lat;
-      if (n.lat > maxLat) maxLat = n.lat;
-      if (n.lon < minLon) minLon = n.lon;
-      if (n.lon > maxLon) maxLon = n.lon;
-    });
-  });
+  // Bounding box dari data jalan untuk cek validitas
+  let minLat = Infinity, maxLat = -Infinity;
+  ways.forEach(w => w.nodes.forEach(nid => {
+    const n = nodeMap[nid]; if (!n) return;
+    if (n.lat < minLat) minLat = n.lat; if (n.lat > maxLat) maxLat = n.lat;
+  }));
+  if (!isFinite(minLat)) { setStatus('Tidak ada data jalan ditemukan', false); return; }
 
-  if (!isFinite(minLat)) {
-    setStatus('Tidak ada data jalan ditemukan', false);
-    return;
-  }
+  // Proyeksi dari fetchedBounds
+  const cosLat = fetchedBounds.cosLat;
+  const cLon = (fetchedBounds.west + fetchedBounds.east) / 2;
+  const cLat = (fetchedBounds.south + fetchedBounds.north) / 2;
+  const baseHalfLat = fetchedBounds.halfLat;
+  const baseHalfLon = fetchedBounds.halfLon;
 
-  // Pakai bounding box dari fetch, lalu sesuaikan ke aspek ratio canvas saat ini
-  const cosLat = fetchedBounds ? fetchedBounds.cosLat : Math.cos(lastLat * Math.PI / 180);
-
-  // Pusat area yang di-fetch
-  const cLon = (lastLng !== undefined && fetchedBounds) ? (fetchedBounds.west + fetchedBounds.east) / 2 : (minLon + maxLon) / 2;
-  const cLat = (lastLat !== undefined && fetchedBounds) ? (fetchedBounds.south + fetchedBounds.north) / 2 : (minLat + maxLat) / 2;
-
-  // halfLat/halfLon dalam derajat dari fetch
-  const baseHalfLat = fetchedBounds ? fetchedBounds.halfLat : (maxLat - minLat) / 2;
-  const baseHalfLon = fetchedBounds ? fetchedBounds.halfLon : (maxLon - minLon) / 2;
-
-  // Sesuaikan ke aspek ratio canvas saat ini
   const canvasAspect = W / H;
-  // lebar data dalam satuan fisik (terkoreksi cosLat) vs tinggi
-  const dataPhysW = baseHalfLon * 2 * cosLat;
-  const dataPhysH = baseHalfLat * 2;
-  const dataAspect = dataPhysW / dataPhysH;
+  const dataAspect = (baseHalfLon * 2 * cosLat) / (baseHalfLat * 2);
 
   let renderHalfLat, renderHalfLon;
   if (dataAspect > canvasAspect) {
-    // data lebih lebar → ikuti lebar, sesuaikan tinggi
     renderHalfLon = baseHalfLon;
     renderHalfLat = (renderHalfLon * cosLat) / canvasAspect;
   } else {
-    // data lebih tinggi → ikuti tinggi, sesuaikan lebar
     renderHalfLat = baseHalfLat;
     renderHalfLon = (renderHalfLat * canvasAspect) / cosLat;
   }
 
-  const rMinLon = cLon - renderHalfLon;
-  const rMaxLon = cLon + renderHalfLon;
-  const rMinLat = cLat - renderHalfLat;
-  const rMaxLat = cLat + renderHalfLat;
-
+  const rMinLon = cLon - renderHalfLon, rMaxLon = cLon + renderHalfLon;
+  const rMinLat = cLat - renderHalfLat, rMaxLat = cLat + renderHalfLat;
   const scaleX = W / (rMaxLon - rMinLon);
   const scaleY = H / (rMaxLat - rMinLat);
 
   function project(lat, lon) {
-    const x = (lon - rMinLon) * scaleX;
-    const y = H - ((lat - rMinLat) * scaleY);
-    return [x, y];
+    return [(lon - rMinLon) * scaleX, H - ((lat - rMinLat) * scaleY)];
   }
 
   // Background
@@ -747,22 +586,48 @@ function renderMap(data) {
     const c2 = document.getElementById('grad-color2').value;
     const dir = document.getElementById('grad-dir').value;
     let grad;
-    if (dir === 'radial') {
-      grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)/2);
-    } else {
-      const dirs = { 'to bottom': [0,0,0,H], 'to right': [0,0,W,0], 'to bottom right': [0,0,W,H] };
-      const [x0,y0,x1,y1] = dirs[dir] || [0,0,0,H];
+    if (dir === 'radial') { grad = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)/2); }
+    else {
+      const dirs = { 'to bottom':[0,0,0,H], 'to right':[0,0,W,0], 'to bottom right':[0,0,W,H] };
+      const [x0,y0,x1,y1] = dirs[dir]||[0,0,0,H];
       grad = ctx.createLinearGradient(x0,y0,x1,y1);
     }
-    grad.addColorStop(0, bgColor);
-    grad.addColorStop(1, c2);
+    grad.addColorStop(0, bgColor); grad.addColorStop(1, c2);
     ctx.fillStyle = grad;
   } else {
     ctx.fillStyle = bgColor;
   }
   ctx.fillRect(0, 0, W, H);
 
-  // Group ways
+  // ── LAYER BANGUNAN (di bawah jalan) ──
+  if (document.getElementById('show-buildings').checked && buildingWays.length > 0) {
+    const bFill = document.getElementById('building-fill').value;
+    const bStroke = document.getElementById('building-stroke').value;
+    const bOpacity = parseFloat(document.getElementById('building-opacity').value);
+
+    ctx.save();
+    ctx.globalAlpha = bOpacity;
+    buildingWays.forEach(w => {
+      if (!w.nodes || w.nodes.length < 3) return;
+      ctx.beginPath();
+      let first = true;
+      w.nodes.forEach(nid => {
+        const n = nodeMap[nid]; if (!n) return;
+        const [x, y] = project(n.lat, n.lon);
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = bFill;
+      ctx.fill();
+      ctx.strokeStyle = bStroke;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // ── LAYER JALAN ──
   const grouped = { major: [], minor: [], small: [] };
   ways.forEach(w => { grouped[classifyRoad(w.tags.highway)].push(w); });
 
@@ -776,7 +641,7 @@ function renderMap(data) {
   const opacitySmall = parseFloat(document.getElementById('opacity-small').value);
 
   function drawWays(list, color, lineWidth, shadowBlur, alpha) {
-    if (list.length === 0) return;
+    if (!list.length) return;
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.strokeStyle = color;
@@ -788,11 +653,9 @@ function renderMap(data) {
       ctx.beginPath();
       let first = true;
       w.nodes.forEach(nid => {
-        const n = nodeMap[nid];
-        if (!n) return;
+        const n = nodeMap[nid]; if (!n) return;
         const [x, y] = project(n.lat, n.lon);
-        if (first) { ctx.moveTo(x, y); first = false; }
-        else ctx.lineTo(x, y);
+        if (first) { ctx.moveTo(x, y); first = false; } else ctx.lineTo(x, y);
       });
       ctx.stroke();
     });
@@ -801,12 +664,10 @@ function renderMap(data) {
 
   drawWays(grouped.small, smallColor, strokeSmall, 0, opacitySmall);
   drawWays(grouped.minor, minorColor, strokeMinor, 0, 1);
-  if (glowAmount > 0) {
-    drawWays(grouped.major, majorColor, strokeMajor * 3, glowAmount * 2, 0.3);
-  }
+  if (glowAmount > 0) drawWays(grouped.major, majorColor, strokeMajor * 3, glowAmount * 2, 0.3);
   drawWays(grouped.major, majorColor, strokeMajor, glowAmount, 1);
 
-  // Label
+  // ── LABEL ──
   if (document.getElementById('show-label').checked) {
     const labelText = document.getElementById('label-text').value;
     const labelColor = document.getElementById('label-color').value;
@@ -828,7 +689,6 @@ function renderMap(data) {
 
     ctx.fillRect(ctx.textAlign === 'right' ? tx - 32 : tx, ty - fontSize - 8, 32, 1.5);
     ctx.fillText(labelText, tx, ty);
-
     ctx.globalAlpha = 0.4;
     ctx.font = `400 ${subSize}px 'Space Mono', monospace`;
     ctx.fillText(`${lastLat.toFixed(4)}°, ${lastLng.toFixed(4)}°`, tx, ty + subSize * 1.6);
@@ -846,10 +706,10 @@ function downloadWallpaper() {
   link.click();
 }
 
-// Live re-render
 const liveInputs = ['bg-color','road-major-color','road-minor-color','road-small-color',
   'stroke-major','stroke-minor','stroke-small','glow-amount','opacity-small',
-  'label-color','label-text','label-position','show-label','use-gradient','grad-color2','grad-dir'];
+  'label-color','label-text','label-position','show-label','use-gradient','grad-color2','grad-dir',
+  'building-fill','building-stroke','building-opacity'];
 liveInputs.forEach(id => {
   const el = document.getElementById(id);
   if (el) {
